@@ -44,7 +44,7 @@
         <!-- Back Button -->
         <div class="text-center mt-8">
             <a href="{{ route('home') }}" 
-               class="inline-flex items-center text-blue-600 hover:text-blue-800">
+                class="inline-flex items-center text-blue-600 hover:text-blue-800"></a>
                 <i class="fas fa-arrow-left mr-2"></i> Kembali ke Beranda
             </a>
         </div>

@@ -31,5 +31,7 @@
        class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-xl">
         <i class="fab fa-whatsapp text-2xl"></i>
     </a>
+    @stack('scripts')
+
 </body>
 </html>

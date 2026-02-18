@@ -3,71 +3,35 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Berita; // Pastikan model Berita sudah dibuat
+use App\Models\Berita; // Jika ada model Berita
 
 class HomeController extends Controller
 {
     public function index()
     {
-        // Ambil 3 berita terbaru dari database
-        $berita = Berita::latest()->take(3)->get();
-        
-        // Data dummy untuk preview jika belum ada berita
-        if ($berita->isEmpty()) {
-            $berita = [
-                (object) [
-                    'id' => 1,
-                    'judul' => 'Penerimaan Siswa Baru Tahun Ajaran 2024/2025',
-                    'isi' => 'Pendaftaran siswa baru TK Ceria Bangsa telah dibuka. Daftarkan putra-putri Anda sekarang juga!',
-                    'gambar' => 'images/default-news.jpg',
-                    'created_at' => now(),
-                ],
-                (object) [
-                    'id' => 2,
-                    'judul' => 'Workshop Parenting: Mendidik Anak di Era Digital',
-                    'isi' => 'Sekolah mengadakan workshop parenting untuk orang tua siswa dengan tema pendidikan anak di era digital.',
-                    'gambar' => 'images/default-news.jpg',
-                    'created_at' => now()->subDays(2),
-                ],
-                (object) [
-                    'id' => 3,
-                    'judul' => 'Field Trip Edukatif ke Kebun Binatang',
-                    'isi' => 'Siswa-siswi TK Ceria Bangsa mengunjungi kebun binatang untuk belajar langsung tentang hewan.',
-                    'gambar' => 'images/default-news.jpg',
-                    'created_at' => now()->subDays(5),
-                ],
-            ];
-        }
-
-        // Data guru
+        // Data dummy untuk guru
         $guru = [
             [
                 'nama' => 'Siti Nurhaliza, S.Pd',
                 'jabatan' => 'Kepala Sekolah',
-                'deskripsi' => 'S1 Pendidikan Anak Usia Dini, 15 tahun pengalaman',
+                'deskripsi' => 'S1 Pendidikan Anak Usia Dini, 15 tahun pengalaman mengajar',
                 'foto' => 'images/kepala-sekolah.jpg'
             ],
             [
                 'nama' => 'Ahmad Rizki, S.Pd',
                 'jabatan' => 'Guru Kelompok A',
                 'deskripsi' => 'S1 Pendidikan Guru PAUD, spesialis anak usia 4-5 tahun',
-                'foto' => 'images/guru1.jpg'
+                'foto' => 'images/kepala-sekolah.jpg'
             ],
             [
                 'nama' => 'Maya Sari, S.Pd',
                 'jabatan' => 'Guru Kelompok B',
                 'deskripsi' => 'S1 Psikologi Pendidikan, ahli perkembangan anak',
-                'foto' => 'images/guru2.jpg'
-            ],
-            [
-                'nama' => 'Rina Permata, S.Pd.AUD',
-                'jabatan' => 'Guru Bimbingan Konseling',
-                'deskripsi' => 'S1 Pendidikan Anak Usia Dini, ahli psikologi anak',
-                'foto' => 'images/guru3.jpg'
+                'foto' => 'images/kepala-sekolah.jpg'
             ],
         ];
 
-        // Data kegiatan
+        // Data dummy untuk kegiatan
         $kegiatan = [
             [
                 'judul' => 'Field Trip ke Kebun Binatang',
@@ -83,6 +47,37 @@ class HomeController extends Controller
             ],
         ];
 
-        return view('home', compact('berita', 'guru', 'kegiatan'));
+        // Data berita - PASTIKAN MENGGUNAKAN ARRAY, BUKAN OBJECT
+        $berita = [
+            [
+                'judul' => 'Penerimaan Peserta Didik Baru Tahun 2024',
+                'deskripsi' => 'Pendaftaran peserta didik baru tahun ajaran 2024/2025 sudah dibuka.',
+                'tanggal' => '2 hari yang lalu',
+                'link' => '/berita'
+            ],
+            [
+                'judul' => 'Workshop Parenting untuk Orang Tua',
+                'deskripsi' => 'Mengundang orang tua untuk workshop tentang pendidikan anak usia dini.',
+                'tanggal' => '7 hari yang lalu',
+                'link' => '/berita'
+            ],
+            [
+                'judul' => 'Libur Semester Genap 2024',
+                'deskripsi' => 'Jadwal libur semester genap tahun ajaran 2023/2024.',
+                'tanggal' => '14 hari yang lalu',
+                'link' => '/berita'
+            ]
+        ];
+
+        // Jika ada query database, konversi ke array
+        // try {
+        //     $beritaFromDB = Berita::latest()->take(3)->get()->toArray();
+        //     $berita = $beritaFromDB;
+        // } catch (\Exception $e) {
+        //     // Gunakan data dummy jika query error
+        //     $berita = $berita;
+        // }
+
+        return view('home', compact('guru', 'kegiatan', 'berita'));
     }
 }
